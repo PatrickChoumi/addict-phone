@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">AddictPhone</string>
+
+    <string name="accessibility_service_summary">Detecte l\'ouverture des applications ciblees</string>
+    <string name="accessibility_service_description">Ce service lit uniquement le nom du package
+        de l\'application qui passe au premier plan, afin d\'afficher un ecran de friction avant
+        les applications que tu as toi-meme ciblees. Il ne lit pas le contenu des ecrans et
+        n\'envoie rien sur le reseau.</string>
 </resources>

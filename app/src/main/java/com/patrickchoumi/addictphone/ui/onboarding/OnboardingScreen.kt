@@ -41,6 +41,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.patrickchoumi.addictphone.permissions.AppPermission
 import com.patrickchoumi.addictphone.permissions.SystemPermissions
+import com.patrickchoumi.addictphone.ui.detection.DetectionStatusCard
 
 /**
  * Ecran d'onboarding : une carte par autorisation, avec son etat reel, la raison, et un
@@ -77,6 +78,9 @@ fun OnboardingScreen(onRequest: (AppPermission) -> Unit) {
                     granted = states[permission] == true,
                     onRequest = { onRequest(permission) },
                 )
+            }
+            item {
+                DetectionStatusCard()
             }
             item {
                 Spacer(Modifier.height(8.dp))

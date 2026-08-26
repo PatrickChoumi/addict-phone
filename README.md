@@ -19,7 +19,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 | Etape | Contenu | Etat |
 |-------|---------|------|
 | 1 | Projet de base + onboarding des autorisations | fait |
-| 2 | Service d'accessibilite (detection) | a faire |
+| 2 | Service d'accessibilite (detection) | fait |
 | 3 | Ecran de friction (overlay) | a faire |
 | 4 | Configuration des apps ciblees (Room) | a faire |
 | 5 | Device Admin (friction au desinstall) | a faire |
@@ -38,4 +38,18 @@ app/src/main/java/com/patrickchoumi/addictphone/
   ui/onboarding/
     OnboardingScreen.kt      Une carte par autorisation, relue a chaque ON_RESUME
   ui/theme/Theme.kt          Theme Material 3
+  ServiceLocator.kt          Singletons de process (le service demarre sans Activity)
+  detection/
+    AppWatcherService.kt     AccessibilityService : detecte l'app au premier plan
+    ForegroundAppFilter.kt   Ecarte popups, toasts et claviers des evenements de fenetre
+  data/TargetAppStore.kt     Liste des apps ciblees (SharedPreferences, Room a l'etape 4)
+  friction/FrictionLauncher.kt  Point de declenchement (toast pour l'instant, overlay etape 3)
+  ui/detection/
+    DetectionStatusCard.kt   Diagnostic : service actif ? apps ciblees ?
+```
+
+## Debug
+
+```
+adb logcat -s AddictPhone:V
 ```

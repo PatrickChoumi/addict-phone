@@ -54,6 +54,25 @@
             </intent-filter>
         </activity>
 
+        <!--
+          Le service d'accessibilite. android:permission="...BIND_ACCESSIBILITY_SERVICE" est la
+          facon correcte de declarer BIND_ACCESSIBILITY_SERVICE : elle dit au systeme que lui
+          seul a le droit de s'y binder. android:exported doit valoir true, sinon le systeme
+          ne peut pas le demarrer et il n'apparait pas dans la liste des Reglages.
+        -->
+        <service
+            android:name=".detection.AppWatcherService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
     </application>
 
 </manifest>
