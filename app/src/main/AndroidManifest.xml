@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      PACKAGE_USAGE_STATS : permission "appops". Ne peut PAS etre demandee par un popup runtime,
+      l'utilisateur doit la cocher dans Reglages > Acces aux donnees d'utilisation.
+      Utilisee comme mecanisme de detection de secours si le service d'accessibilite est tue.
+    -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- SYSTEM_ALERT_WINDOW : dessiner par-dessus les autres apps (ecran de friction, etape 3). -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- POST_NOTIFICATIONS : notification persistante du foreground service (etape 6). API 33+. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Exemption d'optimisation batterie, pour que le systeme ne tue pas le service (etape 6). -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- Lister les apps installees pour choisir les cibles (etape 4). -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <!--
+      NOTE : BIND_ACCESSIBILITY_SERVICE et BIND_DEVICE_ADMIN ne sont PAS des <uses-permission>.
+      Ce sont des permissions de niveau "signature" que l'on declare via l'attribut
+      android:permission sur le <service> (etape 2) et le <receiver> (etape 5), pour dire au
+      systeme que seul lui a le droit de s'y binder. Les demander ici n'aurait aucun effet.
+    -->
+
+    <application
+        android:name=".AddictPhoneApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AddictPhone">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.AddictPhone">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>
